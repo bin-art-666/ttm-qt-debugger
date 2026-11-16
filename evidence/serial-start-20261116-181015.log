@@ -1,0 +1,7 @@
+printf '\n__TTM_SHELL__\n'; id; printf '\n__TTM_PROBE_END __\n'
+
+__TTM_SHELL__
+uid=0(root) gid=0(root) groups=0(root)
+
+__TTM_PROBE_END__
+root@ATK-IMX6U:~/lab8# 

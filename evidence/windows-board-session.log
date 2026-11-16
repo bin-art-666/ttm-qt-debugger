@@ -1,0 +1,10 @@
+printf '\n__TTM_PC_SHELL__\n'
+
+__TTM_PC_SHELL__
+root@ATK-IMX6U:~/lab8# /home/root/ttm/ttm --board --headless --stdio
+@EVT READY TTM_SERIAL_V1
+@RSP pc_cleanup OK BYE
+root@ATK-IMX6U:~/lab8# printf '\n__TTM_PC_RESTORED__\n'
+
+__TTM_PC_RESTORED__
+root@ATK-IMX6U:~/lab8# 

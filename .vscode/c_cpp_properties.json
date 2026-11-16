@@ -1,0 +1,11 @@
+{
+ "version":4,
+ "configurations":[{
+   "name":"Windows Qt 5.15.2 MinGW",
+   "compilerPath":"D:/APP/Qt/Tools/mingw810_64/bin/g++.exe",
+   "intelliSenseMode":"windows-gcc-x64",
+   "cppStandard":"c++11",
+   "defines":["UNICODE","_UNICODE","QT_WIDGETS_LIB","QT_GUI_LIB","QT_CORE_LIB","QT_SERIALPORT_LIB"],
+   "includePath":["${workspaceFolder}/src","D:/APP/Qt/5.15.2/mingw81_64/include","D:/APP/Qt/5.15.2/mingw81_64/include/QtCore","D:/APP/Qt/5.15.2/mingw81_64/include/QtGui","D:/APP/Qt/5.15.2/mingw81_64/include/QtWidgets","D:/APP/Qt/5.15.2/mingw81_64/include/QtSerialPort"]
+ }]
+}

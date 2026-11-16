@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "C_Cpp.clang_format_style": "file",
+  "files.associations": {
+    "*.pro": "plaintext"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell"
+}

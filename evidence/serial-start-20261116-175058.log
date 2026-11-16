@@ -1,0 +1,16 @@
+printf '\n__TTM_SHELL__\n'; id; printf '\n__TTM_PROBE_END __\n'
+
+__TTM_SHELL__
+uid=0(root) gid=0(root) groups=0(root)
+
+__TTM_PROBE_END__
+root@ATK-IMX6U:~/lab8# mkdir -p /home/root/ttm; stty -echo; printf '\n__TTM_UPLO AD_READY__\n'
+
+__TTM_UPLOAD_READY__
+root@ATK-IMX6U:~/lab8# > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > root@ATK-IMX6U:~/lab8# d948542300d45b43b5c2fcb4679b6b433de78265791288eda365f74ae266b9e3  /home/root/ttm/ttm.upload
+
+__TTM_HASH_END__
+root@ATK-IMX6U:~/lab8# 
+__TTM_INSTALLED__
+root@ATK-IMX6U:~/lab8# /home/root/ttm/ttm --board --headless --stdio
+@EVT READY TTM_SERIAL_V1

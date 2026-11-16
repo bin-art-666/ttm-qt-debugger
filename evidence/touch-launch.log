@@ -1,0 +1,7 @@
+Uploaded and SHA256 verified: 122656 bytes, 2290e09cff3e823c9dd5b17cb4820970b057703ed8c4d49bc44f7cd8d94d4526
+sh /home/root/ttm/run-on-board.sh --snapshot /home/root/t tm/evidence/arm-touch-ui.png --log-file /home/root/ttm/evidence/arm-touch-sessio n.log
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/var/volatile/tmp/runtime-root'
+@EVT READY TTM_GUI_V2
+@EVT STATE LED 0 BEEP 0
+Service remains active. Open the PC Qt client at 115200 8N1. To restore shell, send @CMD exit SESSION CLOSE followed by LF.
+Board session closed.

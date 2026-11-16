@@ -1,0 +1,11 @@
+{
+ "version":"0.2.0",
+ "configurations":[{
+  "name":"运行 TTM Windows","type":"cppdbg","request":"launch",
+  "program":"${workspaceFolder}/bin/windows/ttm.exe","args":[],
+  "cwd":"${workspaceFolder}","MIMode":"gdb",
+  "miDebuggerPath":"D:/APP/Qt/Tools/mingw810_64/bin/gdb.exe",
+  "preLaunchTask":"TTM: Windows build",
+  "environment":[{"name":"PATH","value":"D:/APP/Qt/5.15.2/mingw81_64/bin;D:/APP/Qt/Tools/mingw810_64/bin;${env:PATH}"}]
+ }]
+}

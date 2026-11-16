@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.log -text
+*.docx -text
+*.zip -text
+*.dll -text
+*.exe -text
+*.so* -text

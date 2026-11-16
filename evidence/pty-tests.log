@@ -1,0 +1,3 @@
+PASS console protocol-close
+PASS serial-device protocol-close
+PASS console SIGTERM
