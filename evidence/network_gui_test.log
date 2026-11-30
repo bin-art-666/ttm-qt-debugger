@@ -4,5 +4,5 @@ PASS   : NetworkGuiTest::initTestCase()
 PASS   : NetworkGuiTest::tcpServerInterface()
 PASS   : NetworkGuiTest::realBoard()
 PASS   : NetworkGuiTest::cleanupTestCase()
-Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 2130ms
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 2078ms
 ********* Finished testing of NetworkGuiTest *********

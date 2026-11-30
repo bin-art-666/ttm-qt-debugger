@@ -1,8 +1,27 @@
 #include <QtTest>
+#include <QNetworkProxy>
 #include "../src/networklink.h"
 class NetworkTest:public QObject{
     Q_OBJECT
 private slots:
+    void directConnectionsIgnoreProxy(){
+        struct Restore {QNetworkProxy old=QNetworkProxy::applicationProxy();~Restore(){QNetworkProxy::setApplicationProxy(old);}} restore;
+        QNetworkProxy::setApplicationProxy(QNetworkProxy(QNetworkProxy::HttpProxy,"127.0.0.1",9));
+        NetworkLink server,client,udp;
+        QSignalSpy received(&server,&NetworkLink::received);
+        QVERIFY(server.open(NetworkLink::Dual,"127.0.0.1",0,"",0));
+        QVERIFY(client.open(NetworkLink::TcpClient,"127.0.0.1",0,"127.0.0.1",server.localPort()));
+        QTRY_VERIFY(client.canSend());QTRY_VERIFY(server.canSend());
+        QVERIFY(client.send("direct tcp"));QTRY_COMPARE(received.size(),1);
+        QVERIFY(udp.open(NetworkLink::Udp,"127.0.0.1",0,"127.0.0.1",server.localPort()));
+        QVERIFY(udp.send("direct udp"));QTRY_COMPARE(received.size(),2);
+    }
+    void synchronousBindFailureDoesNotCrash(){
+        NetworkLink client;
+        QVERIFY(!client.open(NetworkLink::TcpClient,"192.0.2.254",0,"127.0.0.1",1));
+        QVERIFY(!client.isOpen());QVERIFY(!client.errorString().isEmpty());
+    }
+
     void tcpRoundTripAndReconnect(){
         NetworkLink server,client;QSignalSpy in(&server,&NetworkLink::received),out(&client,&NetworkLink::received);
         QVERIFY(server.open(NetworkLink::TcpServer,"127.0.0.1",0,"",0));

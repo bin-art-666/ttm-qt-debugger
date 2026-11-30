@@ -12,7 +12,7 @@
 /report/report.pdf
 /report/with-cover.pdf
 /submission/*
-!/submission/TTM-20261116-含报告.zip
+!/submission/TTM-20261130-含报告.zip
 __pycache__/
 *.pyc
 *.user

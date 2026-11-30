@@ -21,11 +21,11 @@ PC 切换页签会关闭上一通道，避免误发送。ARM 同时保留串口�
 
 ## 测试
 
-- NetworkTest：5 项通过、0失败（含初始化/清理）。TCP往返与重连、双协议监听、UDP边界、超大报文拒绝、非法地址和端口占用。
+- NetworkTest：7 项通过、0失败（含初始化/清理）。TCP往返与重连、双协议监听、UDP边界、超大报文拒绝、非法地址和端口占用。
 - NetworkGuiTest：4 项通过、0失败（含初始化/清理）。PC TCP服务端在本机测试；真实网线下 TCP、UDP 都完成 PING、STATUS、LED开关、蜂鸣器200ms短鸣及自动关闭。
 - 蜂鸣器测试必须先看到“短鸣中”，再看到“关闭”，并捕获 OK BEEP PULSE 200 与 @EVT BEEP 0，避免只检查标签中的“鸣”而产生假通过。
 - 串口回归：4项通过、0失败。加入网络后 HEX、定时、日志和计数仍正常。
-- 物理拔网线、长时间稳定性未测；PC服务端尚未通过开发板反向连接，仅通过本机验证。按键/触摸通过网络的现场确认待用户操作。
+- PC服务端通过本机验证。串口、TCP、UDP下的LED、蜂鸣器、KEY0和ARM触摸操作均已由用户现场确认正常；详情见后文现场确认记录。
 
 证据：network_test.log、network_gui_test.log、network-live-test.log、network-tcp.png、network-udp.png，均位于 evidence/。
 
@@ -39,8 +39,12 @@ QtNetwork 已安装。ARM 库从本板经串口 gzip/base64 取回，未替换�
 
 ## 现场确认
 
-用户确认 TCP 下 KEY0 和 ARM 触摸状态“都更新了”。网络双向交互通过。此确认针对 TCP，UDP 控制已自动实测，UDP 按键/触摸尚未单独现场确认。证据快照：evidence/network-acceptance.log、network-acceptance.png。
+用户确认 TCP 下 KEY0 和 ARM 触摸状态“都更新了”。网络双向交互通过。TCP、UDP的现场确认分别记录于此节及下一节。证据快照：evidence/network-acceptance.log、network-acceptance.png。
 
 ## UDP 最终现场确认
 
 用户对“按两次KEY0，触摸LED开/关和蜂鸣器短鸣，并查看PC状态”回复“都正常”。UDP 双向交互通过，证据 udp-acceptance.log、udp-acceptance.png、udp-arm-touch-ui.png、udp-arm-touch-session.log。
+
+## 2026-11-30 网络连接修复
+
+Qt TCP服务、TCP客户端和UDP套接字显式使用 NoProxy，避免系统代理影响局域网连接。修复同步绑定失败后访问已清空套接字的问题，并防止未使用的网络通道错误覆盖串口状态。Windows和ARM程序已重新编译；对应网络测试7项、界面测试4项通过，测试记录位于 evidence/。

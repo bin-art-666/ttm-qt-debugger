@@ -1,8 +1,11 @@
 {
-  "archive": "D:\\Develop\\TTM\\submission\\TTM-20261116-192701.zip",
-  "folder": "D:\\Develop\\TTM\\submission\\TTM-20261116-192701",
-  "check": "D:\\Develop\\TTM\\release-check\\TTM-20261116-192701",
-  "files": 83,
-  "bytes": 13863492,
-  "sha256": "d6a77f6688e8b038cef357f55ae57552c130db1e119dc8829ce0664c44309bea"
+  "archive": "D:\\Develop\\TTM\\submission\\TTM-20261130-含报告.zip",
+  "folder": "D:\\Develop\\TTM\\submission\\TTM-20261130",
+  "files": 119,
+  "bytes": 15584071,
+  "sha256": "2947c8583aa9716ae855998f6ae978b8d10ce95db406063765738ae9a413edd1",
+  "report_sha256": "71531a32cb7234683dd9389bb97cdc2b59b2aaab67391069af70002e787d2a4f",
+  "zip_crc": "passed",
+  "all_file_sha256": "passed",
+  "updated": "2026-11-30"
 }

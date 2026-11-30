@@ -1,5 +1,8 @@
 #include "networklink.h"
+#include <QNetworkProxy>
 NetworkLink::NetworkLink(QObject *parent) : QObject(parent) {
+    server.setProxy(QNetworkProxy::NoProxy);
+    udp.setProxy(QNetworkProxy::NoProxy);
     timeout.setSingleShot(true);
     timeout.setInterval(5000);
     connect(&timeout, &QTimer::timeout, this, [this] {
@@ -47,6 +50,7 @@ NetworkLink::~NetworkLink() {
     close();
 }
 void NetworkLink::attach(QTcpSocket *socket) {
+    socket->setProxy(QNetworkProxy::NoProxy);
     peer = socket;
     socket->setParent(this);
     connect(socket, &QTcpSocket::connected, this, [this] {
@@ -70,10 +74,11 @@ void NetworkLink::attach(QTcpSocket *socket) {
         emit changed();
     });
     connect(socket, QOverload<QAbstractSocket::SocketError>::of(&QAbstractSocket::error), this,
-            [this](QAbstractSocket::SocketError e) {
+            [this, socket](QAbstractSocket::SocketError e) {
+                if (peer != socket) return;
                 if (e == QAbstractSocket::RemoteHostClosedError)
                     return;
-                error = peer ? peer->errorString() : QStringLiteral("网络错误");
+                error = socket->errorString();
                 if (mode == TcpClient)
                     close();
                 emit failed(error);
@@ -110,13 +115,14 @@ bool NetworkLink::open(Mode requested, const QString &local, quint16 port, const
     active = true;
     if (mode == TcpClient) {
         attach(new QTcpSocket);
-        if (!peer->bind(bind, port)) {
-            error = peer->errorString();
+        auto socket = peer;
+        if (!socket->bind(bind, port)) {
+            error = socket->errorString();
             close();
             return false;
         }
         timeout.start();
-        peer->connectToHost(destination, remotePort);
+        socket->connectToHost(destination, remotePort);
     }
     emit changed();
     return true;

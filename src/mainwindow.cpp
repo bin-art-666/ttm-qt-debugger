@@ -211,7 +211,7 @@ MainWindow::MainWindow(bool isBoard, bool console, const QString &keyPath)
     });
     connect(&network, &NetworkLink::failed, this, [this](const QString &error) {
         append("NET_ERROR", error);
-        setReady(false, error);
+        if (tabs->currentIndex() == 1) setReady(false, error);
     });
     connect(&network, &NetworkLink::transmitted, this, [this](qint64 bytes) {
         tx += bytes;
